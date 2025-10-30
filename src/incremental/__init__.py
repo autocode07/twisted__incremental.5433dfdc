@@ -484,20 +484,7 @@ def _load_pyproject_toml(toml_path):  # type: (str) -> Optional[_IncrementalConf
         raise ValueError("[tool.incremental] must be a table")
 
     if tool_incremental == {}:
-        try:
-            package = data["project"]["name"]
-        except KeyError:
-            raise ValueError("""\
-Couldn't extract the package name from pyproject.toml. Specify it like:
-
-    [project]
-    name = "Foo"
-
-Or:
-
-    [tool.incremental]
-    name = "Foo"
-""")
+        pass
     elif tool_incremental.keys() == {"name"}:
         package = tool_incremental["name"]
     else:
