@@ -387,7 +387,7 @@ def _existing_version(path):  # type: (str) -> Version
     return version_info["__version__"]
 
 
-def _get_setuptools_version(dist):  # type: (_Distribution) -> None
+def _get_setuptools_version(dist):
     """
     Setuptools integration: load the version from the working directory
 
@@ -399,11 +399,12 @@ def _get_setuptools_version(dist):  # type: (_Distribution) -> None
 
     [1]: https://setuptools.pypa.io/en/latest/userguide/extension.html#customizing-distribution-options
     """
-    config = _load_pyproject_toml("./pyproject.toml")
-    if not config:
+    config = _load_pyproject_toml("pyproject.toml")
+    if config is None:
         return
-
-    dist.metadata.version = _existing_version(config.path).public()
+    
+    version = _existing_version(config.path)
+    dist.metadata.version = version.public()
 
 
 def _get_distutils_version(dist, keyword, value):  # type: (_Distribution, object, object) -> None
