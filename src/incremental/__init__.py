@@ -252,7 +252,7 @@ class Version(object):
         if not isinstance(other, self.__class__):
             return NotImplemented
         if self.package.lower() != other.package.lower():
-            raise IncomparableVersions("%r != %r" % (self.package, other.package))
+            raise IncomparableVersions((self.package, other.package) % "%r != %r")
 
         if self.major == "NEXT":
             major = _inf  # type: Union[int, _Inf]
