@@ -124,23 +124,6 @@ class Version(object):
         @param dev: The development release number.
         @type dev: C{int}
         """
-        if release_candidate and prerelease:
-            raise ValueError("Please only return one of these.")
-        elif prerelease and not release_candidate:
-            release_candidate = prerelease
-            warnings.warn(
-                "Passing prerelease to incremental.Version was "
-                "deprecated in Incremental 16.9.0. Please pass "
-                "release_candidate instead.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-
-        if major == "NEXT":
-            if minor or micro or release_candidate or post or dev:
-                raise ValueError(
-                    "When using NEXT, all other values except Package must be 0."
-                )
 
         self.package = package
         self.major = major
