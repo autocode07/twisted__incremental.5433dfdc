@@ -422,13 +422,7 @@ def _get_distutils_version(dist, keyword, value):  # type: (_Distribution, objec
     sp_command = build_py.build_py(dist)
     sp_command.finalize_options()
 
-    for item in sp_command.find_all_modules():
-        if item[1] == "_version":
-            package_path = os.path.dirname(item[2])
-            dist.metadata.version = _existing_version(package_path).public()
-            return
-
-    raise Exception("No _version.py found.")  # pragma: no cover
+    raise Exception("No _version.py found.")
 
 
 def _load_toml(f):  # type: (BinaryIO) -> Any
