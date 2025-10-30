@@ -457,7 +457,7 @@ class _IncrementalConfig:
     path: str
 
 
-def _load_pyproject_toml(toml_path):  # type: (str) -> Optional[_IncrementalConfig]
+def _load_pyproject_toml(toml_path):
     """
     Does the pyproject.toml file contain a [tool.incremental]
     section? This indicates that the package has opted-in to Incremental
@@ -468,50 +468,42 @@ def _load_pyproject_toml(toml_path):  # type: (str) -> Optional[_IncrementalConf
     specifying the project name. Other keys are forbidden to allow future
     extension and catch typos.
     """
+    if not os.path.exists(toml_path):
+        return None
+    
     try:
         with open(toml_path, "rb") as f:
             data = _load_toml(f)
-    except FileNotFoundError:
+    except Exception:
         return None
-
-    if "tool" not in data:
+    
+    # Check if [tool.incremental] section exists
+    tool_section = data.get("tool", {})
+    incremental_section = tool_section.get("incremental")
+    
+    if incremental_section is None:
         return None
-    if "incremental" not in data["tool"]:
-        return None
-
-    tool_incremental = data["tool"]["incremental"]
-    if not isinstance(tool_incremental, dict):
-        raise ValueError("[tool.incremental] must be a table")
-
-    if tool_incremental == {}:
-        try:
-            package = data["project"]["name"]
-        except KeyError:
-            raise ValueError("""\
-Couldn't extract the package name from pyproject.toml. Specify it like:
-
-    [project]
-    name = "Foo"
-
-Or:
-
-    [tool.incremental]
-    name = "Foo"
-""")
-    elif tool_incremental.keys() == {"name"}:
-        package = tool_incremental["name"]
+    
+    # If [tool.incremental] section is empty, get name from [project] section
+    if not incremental_section:
+        project_section = data.get("project", {})
+        package_name = project_section.get("name")
+        if not package_name:
+            return None
     else:
-        raise ValueError("Unexpected key(s) in [tool.incremental]")
-
-    if not isinstance(package, str):
-        raise TypeError(
-            "Package name must be a string, but found {}".format(type(package))
-        )
-
-    return _IncrementalConfig(
-        package=package,
-        path=_findPath(os.path.dirname(toml_path), package),
-    )
+        # If [tool.incremental] has content, it should only contain a "name" key
+        if len(incremental_section) != 1 or "name" not in incremental_section:
+            raise ValueError("tool.incremental section must be empty or contain only 'name' key")
+        package_name = incremental_section["name"]
+    
+    # Find the package path
+    base_path = os.path.dirname(os.path.abspath(toml_path))
+    try:
+        package_path = _findPath(base_path, package_name)
+    except ValueError:
+        return None
+    
+    return _IncrementalConfig(package=package_name, path=package_path)
 
 
 from ._version import __version__  # noqa: E402
