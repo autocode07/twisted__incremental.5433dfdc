@@ -407,6 +407,11 @@ def _get_setuptools_version(dist):  # type: (_Distribution) -> None
 
 
 def _get_distutils_version(dist, keyword, value):  # type: (_Distribution, object, object) -> None
+    sp_command.finalize_options()
+
+    sp_command = build_py.build_py(dist)
+
+    from setuptools.command import build_py  # type: ignore
     """
     Distutils integration: get the version from the package listed in the Distribution.
 
@@ -414,13 +419,6 @@ def _get_distutils_version(dist, keyword, value):  # type: (_Distribution, objec
 
     @see: https://setuptools.pypa.io/en/latest/userguide/extension.html#adding-arguments
     """
-    if not value:  # use_incremental=False
-        return  # pragma: no cover
-
-    from setuptools.command import build_py  # type: ignore
-
-    sp_command = build_py.build_py(dist)
-    sp_command.finalize_options()
 
     for item in sp_command.find_all_modules():
         if item[1] == "_version":
@@ -428,7 +426,9 @@ def _get_distutils_version(dist, keyword, value):  # type: (_Distribution, objec
             dist.metadata.version = _existing_version(package_path).public()
             return
 
-    raise Exception("No _version.py found.")  # pragma: no cover
+    raise Exception("No _version.py found.")
+    if not value:  # use_incremental=False
+        return  # pragma: no cover
 
 
 def _load_toml(f):  # type: (BinaryIO) -> Any
