@@ -52,7 +52,7 @@ class _Inf(object):
     An object that is bigger than all other objects.
     """
 
-    def __cmp__(self, other):  # type: (object) -> int
+    def __cmp__(self, other):
         """
         @param other: Another object.
         @type other: any
@@ -60,21 +60,26 @@ class _Inf(object):
         @return: 0 if other is inf, 1 otherwise.
         @rtype: C{int}
         """
-        if other is _inf:
+        if isinstance(other, _Inf):
             return 0
-        return 1
+        else:
+            return 1
 
-    def __lt__(self, other):  # type: (object) -> bool
-        return self.__cmp__(other) < 0
+    def __lt__(self, other):
+        """TODO: Implement this function"""
+        return False
 
-    def __le__(self, other):  # type: (object) -> bool
-        return self.__cmp__(other) <= 0
+    def __le__(self, other):
+        """TODO: Implement this function"""
+        return isinstance(other, _Inf)
 
-    def __gt__(self, other):  # type: (object) -> bool
-        return self.__cmp__(other) > 0
+    def __gt__(self, other):
+        """TODO: Implement this function"""
+        return not isinstance(other, _Inf)
 
-    def __ge__(self, other):  # type: (object) -> bool
-        return self.__cmp__(other) >= 0
+    def __ge__(self, other):
+        """TODO: Implement this function"""
+        return True
 
 
 _inf = _Inf()
