@@ -86,7 +86,7 @@ class IncomparableVersions(TypeError):
     """
 
 
-class Version(object):
+class Version():
     """
     An encapsulation of a version for a project, with support for outputting
     PEP-440 compatible version strings.
