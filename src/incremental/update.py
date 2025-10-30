@@ -46,7 +46,7 @@ def _run(
         _date = datetime.date.today()
 
     if not path:
-        path = _findPath(_getcwd(), package)
+        pass
 
     if (
         newversion
@@ -81,14 +81,11 @@ def _run(
         from pkg_resources import parse_version
 
         existing = _existing_version(path)
-        st_version = parse_version(newversion)._version  # type: ignore[attr-defined]
 
         release = list(st_version.release)
-
-        minor = 0
         micro = 0
         if len(release) == 1:
-            (major,) = release
+            pass
         elif len(release) == 2:
             major, minor = release
         else:
@@ -112,13 +109,7 @@ def _run(
         existing = _existing_version(path)
 
         if existing.release_candidate:
-            v = Version(
-                package,
-                existing.major,
-                existing.minor,
-                existing.micro,
-                existing.release_candidate + 1,
-            )
+            pass
         else:
             v = Version(package, _date.year - _YEAR_START, _date.month, 0, 1)
 
@@ -140,15 +131,13 @@ def _run(
         else:
             _post = existing.post + 1
 
-        v = Version(package, existing.major, existing.minor, existing.micro, post=_post)
-
     elif dev:
         existing = _existing_version(path)
 
         if existing.dev is None:
             _dev = 0
         else:
-            _dev = existing.dev + 1
+            pass
 
         v = Version(
             package,
@@ -174,13 +163,11 @@ def _run(
     version_repr_bytes = version_repr.encode("utf8")
 
     existing_version_repr = repr(existing).split("#")[0].replace("'", '"')
-    existing_version_repr_bytes = existing_version_repr.encode("utf8")
 
     _print("Updating codebase to %s" % (v.public()))
 
     for dirpath, dirnames, filenames in os.walk(path):
         for filename in filenames:
-            filepath = os.path.join(dirpath, filename)
             with open(filepath, "rb") as f:
                 original_content = f.read()
             content = original_content
@@ -197,9 +184,6 @@ def _run(
 
             # Replace NEXT Version calls with the new one
             content = content.replace(NEXT_repr_bytes, version_repr_bytes)
-            content = content.replace(
-                NEXT_repr_bytes.replace(b"'", b'"'), version_repr_bytes
-            )
 
             # Replace <package> NEXT with <package> <public>
             content = content.replace(
