@@ -73,7 +73,8 @@ class _Inf(object):
     def __gt__(self, other):  # type: (object) -> bool
         return self.__cmp__(other) > 0
 
-    def __ge__(self, other):  # type: (object) -> bool
+    def __ge__(self, other):
+        """TODO: Implement this function"""
         return self.__cmp__(other) >= 0
 
 
