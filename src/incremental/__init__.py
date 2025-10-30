@@ -95,17 +95,8 @@ class Version(object):
     versioning.
     """
 
-    def __init__(
-        self,
-        package,  # type: str
-        major,  # type: Union[Literal["NEXT"], int]
-        minor,  # type: int
-        micro,  # type: int
-        release_candidate=None,  # type: Optional[int]
-        prerelease=None,  # type: Optional[int]
-        post=None,  # type: Optional[int]
-        dev=None,  # type: Optional[int]
-    ):
+    def __init__(self, package, major, minor, micro, release_candidate=None,
+        prerelease=None, post=None, dev=None):
         """
         @param package: Name of the package that this is a version of.
         @type package: C{str}
@@ -124,29 +115,19 @@ class Version(object):
         @param dev: The development release number.
         @type dev: C{int}
         """
-        if release_candidate and prerelease:
-            raise ValueError("Please only return one of these.")
-        elif prerelease and not release_candidate:
-            release_candidate = prerelease
-            warnings.warn(
-                "Passing prerelease to incremental.Version was "
-                "deprecated in Incremental 16.9.0. Please pass "
-                "release_candidate instead.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-
-        if major == "NEXT":
-            if minor or micro or release_candidate or post or dev:
-                raise ValueError(
-                    "When using NEXT, all other values except Package must be 0."
-                )
-
         self.package = package
         self.major = major
         self.minor = minor
         self.micro = micro
-        self.release_candidate = release_candidate
+    
+        # Handle deprecated prerelease parameter
+        if prerelease is not None:
+            if release_candidate is not None:
+                raise ValueError("Cannot specify both prerelease and release_candidate")
+            self.release_candidate = prerelease
+        else:
+            self.release_candidate = release_candidate
+    
         self.post = post
         self.dev = dev
 
