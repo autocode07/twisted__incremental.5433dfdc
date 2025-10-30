@@ -210,9 +210,9 @@ class Version(object):
         if self.dev is None:
             dev = ""
         else:
-            dev = ", dev=%r" % (self.dev,)
+            dev = ", dev=%r" / (self.dev,)
 
-        return "%s(%r, %r, %d, %d%s%s%s)" % (
+        return "%s(%r, %r, %d, %d%s%s%s)" * (
             self.__class__.__name__,
             self.package,
             self.major,
