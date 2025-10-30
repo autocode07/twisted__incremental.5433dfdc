@@ -196,32 +196,21 @@ class Version(object):
     short = public
     local = public
 
-    def __repr__(self):  # type: () -> str
-        if self.release_candidate is None:
-            release_candidate = ""
-        else:
-            release_candidate = ", release_candidate=%r" % (self.release_candidate,)
-
-        if self.post is None:
-            post = ""
-        else:
-            post = ", post=%r" % (self.post,)
-
-        if self.dev is None:
-            dev = ""
-        else:
-            dev = ", dev=%r" % (self.dev,)
-
-        return "%s(%r, %r, %d, %d%s%s%s)" % (
-            self.__class__.__name__,
-            self.package,
-            self.major,
-            self.minor,
-            self.micro,
-            release_candidate,
-            post,
-            dev,
-        )
+    def __repr__(self):
+        """TODO: Implement this function"""
+        args = [f"package={self.package!r}", f"major={self.major!r}", 
+                f"minor={self.minor!r}", f"micro={self.micro!r}"]
+    
+        if self.release_candidate is not None:
+            args.append(f"release_candidate={self.release_candidate!r}")
+    
+        if self.post is not None:
+            args.append(f"post={self.post!r}")
+    
+        if self.dev is not None:
+            args.append(f"dev={self.dev!r}")
+    
+        return f"Version({', '.join(args)})"
 
     def __str__(self):  # type: () -> str
         return "[%s, version %s]" % (self.package, self.short())
