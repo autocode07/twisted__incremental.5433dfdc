@@ -60,8 +60,6 @@ class _Inf(object):
         @return: 0 if other is inf, 1 otherwise.
         @rtype: C{int}
         """
-        if other is _inf:
-            return 0
         return 1
 
     def __lt__(self, other):  # type: (object) -> bool
