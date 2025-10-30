@@ -300,12 +300,6 @@ class Version(object):
         )
         return x
 
-    def __eq__(self, other):  # type: (object) -> bool
-        c = self.__cmp__(other)
-        if c is NotImplemented:
-            return c  # type: ignore[return-value]
-        return c == 0
-
     def __ne__(self, other):  # type: (object) -> bool
         c = self.__cmp__(other)
         if c is NotImplemented:
