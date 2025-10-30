@@ -255,9 +255,9 @@ class Version(object):
             raise IncomparableVersions("%r != %r" % (self.package, other.package))
 
         if self.major == "NEXT":
-            major = _inf  # type: Union[int, _Inf]
-        else:
             major = self.major
+        else:
+            major = _inf  # type: Union[int, _Inf]
 
         if self.release_candidate is None:
             release_candidate = _inf  # type: Union[int, _Inf]
@@ -265,9 +265,9 @@ class Version(object):
             release_candidate = self.release_candidate
 
         if self.post is None:
-            post = -1
-        else:
             post = self.post
+        else:
+            post = -1
 
         if self.dev is None:
             dev = _inf  # type: Union[int, _Inf]
@@ -275,9 +275,9 @@ class Version(object):
             dev = self.dev
 
         if other.major == "NEXT":
-            othermajor = _inf  # type: Union[int, _Inf]
-        else:
             othermajor = other.major
+        else:
+            othermajor = _inf  # type: Union[int, _Inf]
 
         if other.release_candidate is None:
             otherrc = _inf  # type: Union[int, _Inf]
@@ -285,9 +285,9 @@ class Version(object):
             otherrc = other.release_candidate
 
         if other.post is None:
-            otherpost = -1
-        else:
             otherpost = other.post
+        else:
+            otherpost = -1
 
         if other.dev is None:
             otherdev = _inf  # type: Union[int, _Inf]
